@@ -1,0 +1,45 @@
+# def precedence(op):
+#     if op == '^':
+#         return 3
+#     elif op in ['*', '/']:
+#         return 2
+#     elif op in ['+', '-']:
+#         return 1
+#     else:
+#         return 0
+
+
+# def infix_to_postfix(exp):
+#     stack = []
+#     postfix = ""
+
+#     for ch in exp:
+
+#         if ch.isalnum():
+#             postfix += ch
+
+#         elif ch == '(':
+#             stack.append(ch)
+
+#         elif ch == ')':
+#             while stack and stack[-1] != '(':
+#                 postfix += stack.pop()
+#             stack.pop()
+
+#         else:
+#             while (stack and
+#                    precedence(stack[-1]) >= precedence(ch)):
+#                 postfix += stack.pop()
+
+#             stack.append(ch)
+
+#     while stack:
+#         postfix += stack.pop()
+
+#     return postfix
+
+
+# infix = input("Enter Infix Expression: ")
+# postfix = infix_to_postfix(infix)
+
+# print("Postfix Expression =", postfix)
