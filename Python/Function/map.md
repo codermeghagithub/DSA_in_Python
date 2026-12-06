@@ -69,3 +69,29 @@ list(map(lambda a, b: a + b, [1, 2, 3], [10, 20, 30]))   # [11, 22, 33]
 - For side effects like printing, use a plain `for` loop.
 
 **In short:** `map()` is used to transform every item in a collection cleanly, concisely, and memory-efficiently, especially when you already have a function to apply.
+
+
+
+
+For your Celsius-to-Fahrenheit example, **both approaches have the same time complexity:&#x20;**\\(O(n)\\). However, their performance can differ slightly.
+
+### **1. Performance comparison**
+
+| Factor          | For loop                        | `map()`                                        |
+| --------------- | ------------------------------- | ---------------------------------------------- |
+| Time complexity | O(n)                            | O(n)                                           |
+| Readability     | Beginner-friendly               | Concise                                        |
+| Memory          | O(1) extra if printing directly | O(1) iterator overhead if consumed directly    |
+| Speed           | Can be slightly slower          | Often slightly faster with a built-in function |
+| Flexibility     | More flexible                   | Best for applying a function repeatedly        |
+
+
+### **3. My recommendation for your DSA preparation**
+
+Since you are preparing for TCS and other coding platforms:
+
+- **DSA problems:** Prefer normal `for` loops.
+- **Data transformation:** `map()` is useful.
+- **Competitive coding:** Understand both, but don't assume `map()` is always faster.
+
+**Important:** Optimized code doesn't simply mean using fewer lines. It means considering time complexity, space complexity and actual execution performance.
