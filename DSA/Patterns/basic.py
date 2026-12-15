@@ -78,16 +78,21 @@
 #         print('*',end='')
 #    print()  
 
-#   *
-#  ***
-# *****
-#******* 
+  #    *
+  #   ***
+  #  *****
+  # ******* 
 r=int(input("Enter a number:"))
 c=int(input("Enter a number of column:"))
 for i in range(1,r+1):
   for k in range(r-i):
     print(" ",end='')
-    
+  for j in range(2*i-1):
+    print("*",end="")
+  # for m in range(i+1):
+  #   print("*",end="") 
+  print()
+
 
 # *******
 #  *****
