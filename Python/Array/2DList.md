@@ -1,12 +1,16 @@
 
 ```py
+
 r=int(input("Enter row : "))
 c=int(input("Enter column :"))
 
 lis=[]
 
 for i in range(r):
-  f=list(map(int,input().split()))[:c]
+  f=list(map(int,input().split()))[:c]  # if i only use f=list(int,input().split())[:c]  it gives error : list expected at most 1 argument, got 2  why ?
+# **   map() applies the conversion function to every element.
+# list() collects the results into a list.
+
   lis.append(f)
 print("Row wise : ")
 for i in range(r):
@@ -19,6 +23,9 @@ for j in range(c):
   for i in range(r):
     print(lis[i][j],end=" ")
   print()
+
+
+f=list(map(int,input().split()))
 ```
 **Explaination :**
 Suppose cols = 3, and you accidentally type 4 numbers on one line: 5 20 3 99

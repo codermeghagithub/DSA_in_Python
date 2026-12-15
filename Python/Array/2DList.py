@@ -27,4 +27,4 @@ for j in range(c):
   print()
 
 
-f=list(map(int,input().split()))
+# f=list(map(int,input().split()))
