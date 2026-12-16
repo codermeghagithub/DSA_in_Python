@@ -213,19 +213,19 @@
     #    ***
     #     * 
 
-r = int(input("Enter number of rows: "))
-for i in range(1,r+1):
-  for s in range(r-i):
-    print(" ",end="")
-  for  j in range(2*i-1):
-    print("*",end="")
-  print()  
-for i in range(r,1,-1):
-  for s in range(r-i+1):
-    print(" ",end="")
-  for j in range(2*i-3):
-    print("*",end="") 
-  print()       
+# r = int(input("Enter number of rows: "))
+# for i in range(1,r+1):
+#   for s in range(r-i):
+#     print(" ",end="")
+#   for  j in range(2*i-1):
+#     print("*",end="")
+#   print()  
+# for i in range(r,1,-1):
+#   for s in range(r-i+1):
+#     print(" ",end="")
+#   for j in range(2*i-3):
+#     print("*",end="") 
+#   print()       
 
 
 # 1
@@ -234,10 +234,45 @@ for i in range(r,1,-1):
 # 0101
 # 10101
 
-
+# r = int(input("Enter number of rows: "))
+# start=1
+# for i in range(1,r+1):
+#  if i%2==0 :
+#   start=0
+#  else:start=1
+#  for  j in range(i):
+#     print(start,end="")
+#     start=1-start
+#  print()  
 
 
 # 1     1
 # 12   21
 # 123 321
 # 12344321
+
+# r = int(input("Enter number of rows: "))
+# space=2*(r-1)
+# for i in range(1,r+1):
+#   # num
+#   for j  in range(1,i+1):
+#     print(j,end="")
+  
+#   # space  # 
+#   for s in range(space):
+#      print(" ",end="")
+#   for j  in range(i,0,-1):
+#       print(j,end="")
+#   print()
+#   space-=2    
+
+
+
+# 1
+# 23
+# 456
+# 78910
+
+
+
+
