@@ -82,22 +82,93 @@
   #   ***
   #  *****
   # ******* 
-r=int(input("Enter a number:"))
-c=int(input("Enter a number of column:"))
-for i in range(1,r+1):
-  for k in range(r-i):
-    print(" ",end='')
-  for j in range(2*i-1):
-    print("*",end="")
-  # for m in range(i+1):
-  #   print("*",end="") 
-  print()
+# r=int(input("Enter a number:"))
+# for i in range(1,r+1):  # **if i =1
+#   for k in range(r-i):
+#     print(" ",end='')
+#   for j in range(2*i-1):
+#     print("*",end="")
+#   print()
 
+
+ #     *
+  #   ***
+  #  *****
+  # ******* 
+# r=int(input("Enter a number:"))
+
+# for i in range(0,r): #if i=0
+#   for k in range(r-i-1):
+#     print(" ",end="")
+#   for j in range(2*i+1):
+#     print("*",end="")
+#   print()  
+
+
+
+
+  #    *
+  #   ***
+  #  *****
+  # *******
+  #    **
+  #    **
+  #    **
+
+# r=int(input("Enter a number:"))
+
+# for i in range(0,r): #if i=0
+#   for k in range(r-i-1):
+#     print(" ",end="")
+#   for j in range(2*i+1):
+#     print("*",end="")
+#   print()  
+
+# for i in range(r):
+#  print("   ",end="")
+#   # for j in range()
+#  print("**")
+
+
+
+# r = int(input("Enter number of rows: "))
+
+# for i in range(1, r+1):
+
+#     # Pyramid spaces
+#     for j in range(r-i):
+#         print(" ", end="")
+
+#     # Pyramid stars
+#     for k in range(2*i-1):
+#         print("*", end="")
+
+#     print()
+
+# Print vertical lines
+# for i in range(3):
+#     for j in range(r-2):
+#         print(" ", end="")
+
+#     print("**")
 
 # *******
 #  *****
 #   ***
 #    *
+
+# r=int(input("Enter a number:"))
+
+# for i in range(r,0,-1): #if i=0
+#   for k in range(r-i):
+#     print(" ",end="")
+#   for j in range(2*i-1):
+#     print("*",end="")
+  # print()  
+
+
+
+
 
 
 # *
@@ -109,8 +180,52 @@ for i in range(1,r+1):
 # ***
 # **
 # *
+# r=int(input("Enter a number:"))
+
+# for i in range(1,r+1): #if i=0
+ 
+#   for j in range(i):
+#     print("*",end="")
+#   print()
+# for m in range(r-1,0,-1):
+#   for j in range(m):
+#       print("*",end="")
+#   print()
 
 
+# **OR
+
+# r = int(input("Enter number of rows: "))
+
+# for i in range(1, 2*r):
+#     if i <= r:
+#         n = i        
+#     else :
+#       n=2*r-i
+#     print("*" * n)
+
+
+    #     *
+    #    ***
+    #   *****
+    #  *******
+    #   *****
+    #    ***
+    #     * 
+
+r = int(input("Enter number of rows: "))
+for i in range(1,r+1):
+  for s in range(r-i):
+    print(" ",end="")
+  for  j in range(2*i-1):
+    print("*",end="")
+  print()  
+for i in range(r,1,-1):
+  for s in range(r-i+1):
+    print(" ",end="")
+  for j in range(2*i-3):
+    print("*",end="") 
+  print()       
 
 
 # 1
