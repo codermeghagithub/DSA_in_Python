@@ -115,7 +115,7 @@ def create_lis():
     
 
 def Marge_s(lis):
-    if(len(lis)>1):
+    if(len(lis)>1):         #* 17,12,3,4,1
         mid=len(lis)//2
         left=lis[:mid] 
         right=lis[mid:]

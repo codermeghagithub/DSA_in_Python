@@ -2567,6 +2567,205 @@ Division happens from top to bottom; merging happens from bottom to top.
 
 # **[1, 3, 4, 12, 17]**
 
+
+
+
+
+Yes!! You are absolutely right. After sorting `[17, 12]` into `[12, 17]`, Python returns to the previous function call and executes `Marge_s(right)`.
+
+Your main confusion is: **How does Python know that&#x20;**`right`**&#x20;is&#x20;**`[3, 4, 1]`**&#x20;and not&#x20;**`[12, 17]`**?**
+
+The answer is: **Every recursive function call has its own local variables.** Let's understand this carefully.
+
+## **1. First function call: Original list**
+
+Python starts:
+
+```
+Marge_s([17, 12, 3, 4, 1])
+```
+
+Inside this function:
+
+```
+lis = [17, 12, 3, 4, 1]left = lis[:2]   # [17, 12]right = lis[2:]  # [3, 4, 1]
+```
+
+Think of these as three separate lists in memory:
+
+**First function call (parent)**
+
+`lis` = [17, 12, 3, 4, 1]
+
+**left**
+
+[17, 12]
+
+**right**
+
+[3, 4, 1]
+
+Now Python executes:
+
+```
+Marge_s(left)
+```
+
+It temporarily leaves the parent function and enters another function call.
+
+## **2. Second function call: Sorting&#x20;**`[17, 12]`
+
+Python receives the `left` list as its argument.
+
+```
+Marge_s([17, 12])
+```
+
+Inside this second function call, it creates its own variables:
+
+```
+lis = [17, 12]left = [17]right = [12]
+```
+
+Notice that these `left` and `right` variables belong to the second function call, not the first one.
+
+It sorts `[17]` and `[12]`, then merges them.
+
+Result:
+
+```
+lis = [12, 17]
+```
+
+Now the second function call finishes.
+
+## **3. What happens in the background?**
+
+This is the most important part.
+
+When Python enters a recursive function, it maintains a separate execution record (called a **stack frame**) for that function call.
+
+Imagine this:
+
+**Python's call stack after the left side finishes**
+
+**Parent function**
+
+Resumed next
+
+`lis = [17, 12, 3, 4, 1]`
+
+`left = [12, 17]`
+
+`right = [3, 4, 1]`
+
+Paused at the next statement: Marge_s(right)
+
+**Child function**
+
+`lis = [12, 17]`
+
+`left = [17]`
+
+`right = [12]`
+
+Finished and returned its result.
+
+The child function's local variables are separate from the parent's variables.
+
+When the child finishes, Python resumes the parent function at the exact statement where it was paused.
+
+## **4. Now Python executes&#x20;**`Marge_s(right)`
+
+Remember, the parent function still has:
+
+```
+left = [12, 17]right = [3, 4, 1]
+```
+
+So when Python executes:
+
+```
+Marge_s(right)
+```
+
+It passes `[3, 4, 1]` to the next function call.
+
+It does NOT pass `[12, 17]`.
+
+Why?
+
+Because `right` in the parent function was created earlier using:
+
+```
+right = lis[mid:]
+```
+
+Its value is `[3, 4, 1]`, and sorting the child function's lists does not change that parent variable.
+
+**Now the right-side function starts**
+
+# **[3, 4, 1]**
+
+**New left**
+
+[3]
+
+**New right**
+
+[4, 1]
+
+It will now sort these two lists separately and merge them into `[1, 3, 4]`.
+
+Finally, the parent function merges:
+
+```
+left = [12, 17]right = [1, 3, 4]
+```
+
+## **5. One final concept to remember**
+
+You might be thinking:
+
+"If `[12, 17]` is returned, why doesn't it replace the original `right`?"
+
+Because the parent function has two different variables:
+
+```
+left = [17, 12]right = [3, 4, 1]
+```
+
+The recursive call sorts the list passed through `left`. It does not replace the parent's `right` variable.
+
+**Also, an important correction:** The sorted `[12, 17]` is not merely copied into the parent's `left` variable by the return statement. Because lists are mutable and slicing created a separate list, the child merge modifies the same list object passed as `left`. The parent can then see that modified list.
+
+
+
+Suppose the original function has:
+
+```
+lis = [20, 10, 5, 2]left = [20, 10]right = [5, 2]Marge_s(left)Marge_s(right)
+```
+
+After `Marge_s(left)` finishes, what will Python pass when it executes `Marge_s(right)`?
+
+[5, 2]
+
+[10, 20]
+
+[2, 5, 10, 20]
+
+Check answer
+
+
+
+
+
+
+
+
+
+
 # **Part 6. Important corrections in your understanding**
 
 There are two things I want you to remember about your code.
