@@ -31,7 +31,7 @@ def merge_sort(items):
 
 def fractional_knapsack(items, capacity):
 
-    # Calculate profit/weight ratio
+    # Calculate the  ratio by using profit/weight= ratio
     for item in items:
         item.append(item[0] / item[1])
 

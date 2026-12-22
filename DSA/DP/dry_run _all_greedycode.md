@@ -542,7 +542,7 @@ The `break` statement stops the loop because the knapsack is full.
 
 Maximum Profit
 
-# **6. Understand the complete flow visually**
+## **6. Understand the complete flow visually**
 
 **Original items**
 
@@ -586,3 +586,659 @@ To calculate total weight
 Check answers
 
 **One important coding note:** Your `item.append()` changes the original `items` list. If you call `fractional_knapsack()` again with the same list, it will append another ratio and your three-variable unpacking may fail. For reusable code, make a copy of each item before appending the ratio.
+
+
+______________
+
+# Job Sequencing using Disjoint set Union 
+ technically, in Python, it is a **2D list**.
+
+Let's understand every line slowly, especially `jobs[j][2]`, because this is very important for understanding Python lists and DSA.
+
+## **1. First understand the jobs variable**
+
+You have written:
+
+```
+jobs = [    ("J1", 2, 100),    ("J2", 1, 50),    ("J3", 2, 10),    ("J4", 1, 20),    ("J5", 3, 30)]
+```
+
+Think of this as a table:
+
+| Index | Job ID | Deadline | Profit |
+| ----- | ------ | -------- | ------ |
+| 0     | J1     | 2        | 100    |
+| 1     | J2     | 1        | 50     |
+| 2     | J3     | 2        | 10     |
+| 3     | J4     | 1        | 20     |
+| 4     | J5     | 3        | 30     |
+
+Here:
+
+- `jobs` = complete list.
+- `jobs[0]` = first job.
+- `jobs[1]` = second job.
+- `jobs[2]` = third job.
+
+For example:
+
+```
+print(jobs[0])
+```
+
+Output:
+
+```
+("J1", 2, 100)
+```
+
+Now let's go one level deeper.
+
+```
+print(jobs[0][0])  # J1print(jobs[0][1])  # 2print(jobs[0][2])  # 100
+```
+
+**How indexing works**
+
+**jobs[0]**
+
+**"J1"**
+
+Index 0
+
+**2**
+
+Index 1
+
+**100**
+
+Index 2
+
+Outer index selects a job; inner index selects its information.
+
+Therefore:
+
+```
+jobs[0][2]
+```
+
+means:
+
+1. `jobs[0]` → select the first job.
+2. `[2]` → select the third element (profit).
+
+Answer = `100`.
+
+# **2. Why do we write jobs[j][2]?**
+
+Look at this condition:
+
+```
+if jobs[j][2] < jobs[j + 1][2]:
+```
+
+We are comparing the profits of two consecutive jobs.
+
+Remember:
+
+- Index `0` = Job ID
+- Index `1` = Deadline
+- Index `2` = Profit
+
+So:
+
+- `jobs[j][2]` = profit of current job.
+- `jobs[j+1][2]` = profit of next job.
+
+We use `j + 1` because Bubble Sort compares two adjacent elements.
+
+For example, initially:
+
+```
+jobs[0][2] = 100jobs[1][2] = 50
+```
+
+Condition becomes:
+
+```
+if 100 < 50:
+```
+
+False.
+
+So no swapping happens.
+
+But consider:
+
+```
+jobs[2][2] = 10jobs[3][2] = 20
+```
+
+Condition becomes:
+
+```
+if 10 < 20:
+```
+
+True.
+
+Therefore, we swap the two complete jobs.
+
+# **3. Dry run of Bubble Sort**
+
+Our objective is to arrange jobs in decreasing order of profit.
+
+Initially:
+
+| Job | Profit |
+| --- | ------ |
+| J1  | 100    |
+| J2  | 50     |
+| J3  | 10     |
+| J4  | 20     |
+| J5  | 30     |
+
+We have:
+
+```
+for i in range(n - 1):    for j in range(n - 1 - i):
+```
+
+Here:
+
+`n = 5`
+
+Outer loop:
+
+```
+range(4)
+```
+
+So `i = 0, 1, 2, 3`.
+
+### **Pass 1: i = 0**
+
+Inner loop:
+
+```
+range(4)
+```
+
+So `j = 0, 1, 2, 3`.
+
+| j | Comparison | Result     |
+| - | ---------- | ---------- |
+| 0 | 100 < 50   | False      |
+| 1 | 50 < 10    | False      |
+| 2 | 10 < 20    | True: Swap |
+| 3 | 10 < 30    | True: Swap |
+
+After Pass 1:
+
+| Job | Profit |
+| --- | ------ |
+| J1  | 100    |
+| J2  | 50     |
+| J5  | 30     |
+| J4  | 20     |
+| J3  | 10     |
+
+### **Pass 2: i = 1**
+
+Inner loop:
+
+```
+range(3)
+```
+
+So `j = 0, 1, 2`.
+
+| j | Comparison | Result |
+| - | ---------- | ------ |
+| 0 | 100 < 50   | False  |
+| 1 | 50 < 30    | False  |
+| 2 | 30 < 20    | False  |
+
+No swapping.
+
+### **Pass 3: i = 2**
+
+Inner loop:
+
+```
+range(2)
+```
+
+So `j = 0, 1`.
+
+| j | Comparison | Result |
+| - | ---------- | ------ |
+| 0 | 100 < 50   | False  |
+| 1 | 50 < 30    | False  |
+
+No swapping.
+
+### **Pass 4: i = 3**
+
+Inner loop:
+
+```
+range(1)
+```
+
+So `j = 0`.
+
+Comparison:
+
+```
+100 < 50
+```
+
+False.
+
+Compare 1 and 3 → keep order
+
+Scan → left to right: positions 1–7Fixed suffix grows ← from the right edge
+
+Pass 1Comparison 1 of 60 swaps
+
+1
+
+3
+
+2
+
+4
+
+6
+
+5
+
+7
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+Keep order
+
+Result: 1, 3; no swap is needed
+
+Sorting step
+
+ShufflePlayStepFinish pass
+
+Give feedback
+
+**Final sorted jobs:**
+
+| Job | Deadline | Profit |
+| --- | -------- | ------ |
+| J1  | 2        | 100    |
+| J2  | 1        | 50     |
+| J5  | 3        | 30     |
+| J4  | 1        | 20     |
+| J3  | 2        | 10     |
+
+Notice that we swap the complete job, not just the profit.
+
+# **4. Why do we use temp?**
+
+```
+temp = jobs[j]jobs[j] = jobs[j + 1]jobs[j + 1] = temp
+```
+
+Suppose:
+
+```
+jobs[j] = ("J3", 2, 10)jobs[j+1] = ("J4", 1, 20)
+```
+
+We want to exchange them.
+
+Step 1:
+
+```
+temp = jobs[j]
+```
+
+Now:
+
+```
+temp = ("J3", 2, 10)
+```
+
+Step 2:
+
+```
+jobs[j] = jobs[j+1]
+```
+
+Now J4 takes J3's position.
+
+Step 3:
+
+```
+jobs[j+1] = temp
+```
+
+Now J3 takes J4's previous position.
+
+Result:
+
+```
+("J4", 1, 20)("J3", 2, 10)
+```
+
+We use `temp` so that the original job is not lost.
+
+# **5. Dry run of the remaining code**
+
+Now our sorted jobs are:
+
+```
+[    ("J1", 2, 100),    ("J2", 1, 50),    ("J5", 3, 30),    ("J4", 1, 20),    ("J3", 2, 10)]
+```
+
+### **Step 1: Find maximum deadline**
+
+```
+max_deadline = jobs[0][1]
+```
+
+`jobs[0][1] = 2`
+
+Therefore:
+
+```
+max_deadline = 2
+```
+
+Then the loop checks all remaining deadlines:
+
+- J2 → 1
+- J5 → 3
+- J4 → 1
+- J3 → 2
+
+Maximum deadline = 3.
+
+Then:
+
+```
+if max_deadline > n:    max_deadline = n
+```
+
+3 is not greater than 5.
+
+Therefore:
+
+```
+max_deadline = 3
+```
+
+### **Step 2: Initialize parent array**
+
+```
+parent = []for i in range(max_deadline + 1):    parent.append(i)
+```
+
+Since maximum deadline is 3:
+
+| i | parent.append(i) | Parent array |
+| - | ---------------- | ------------ |
+| 0 | append(0)        | [0]          |
+| 1 | append(1)        | [0, 1]       |
+| 2 | append(2)        | [0, 1, 2]    |
+| 3 | append(3)        | [0, 1, 2, 3] |
+
+Final:
+
+```
+parent = [0, 1, 2, 3]
+```
+
+Here, slot 0 means no available slot.
+
+### **Step 3: Initialize slots**
+
+```
+slots = [None] * (max_deadline + 1)
+```
+
+Result:
+
+```
+slots = [None, None, None, None]
+```
+
+We have three actual time slots:
+
+**Available time slots**
+
+**Slot 1**
+
+Empty
+
+**Slot 2**
+
+Empty
+
+**Slot 3**
+
+Empty
+
+### **Step 4: Understand find()**
+
+```
+def find(x):    if parent[x] != x:        parent[x] = find(parent[x])    return parent[x]
+```
+
+Its job is to find the latest available time slot.
+
+For example:
+
+```
+find(3)
+```
+
+Initially:
+
+```
+parent = [0, 1, 2, 3]
+```
+
+Since `parent[3] == 3`, it returns 3.
+
+That means slot 3 is available.
+
+### **Step 5: Process every job**
+
+This is the most important part.
+
+**Initially:**
+
+```
+parent = [0, 1, 2, 3]slots = [None, None, None, None]total_profit = 0
+```
+
+**Job J1**
+
+```
+job_id = "J1"deadline = 2profit = 100
+```
+
+Find available slot:
+
+```
+available_slot = find(2)
+```
+
+Returns 2.
+
+So:
+
+```
+slots[2] = "J1"total_profit += 100
+```
+
+Now mark slot 2 occupied:
+
+```
+parent[2] = find(1)
+```
+
+`find(1)` returns 1.
+
+Now:
+
+```
+parent = [0, 1, 1, 3]
+```
+
+**Job J2**
+
+```
+job_id = "J2"deadline = 1profit = 50
+```
+
+Find:
+
+```
+available_slot = find(1)
+```
+
+Returns 1.
+
+So:
+
+```
+slots[1] = "J2"total_profit = 150
+```
+
+Mark slot 1 occupied:
+
+```
+parent[1] = find(0)
+```
+
+Now:
+
+```
+parent = [0, 0, 1, 3]
+```
+
+**Job J5**
+
+```
+job_id = "J5"deadline = 3profit = 30
+```
+
+Find:
+
+```
+available_slot = find(3)
+```
+
+Returns 3.
+
+So:
+
+```
+slots[3] = "J5"total_profit = 180
+```
+
+Mark slot 3 occupied:
+
+```
+parent[3] = find(2)
+```
+
+But `find(2)` eventually returns 0 because slots 2, 1 and 0 are now connected through the parent array.
+
+Now:
+
+```
+parent = [0, 0, 0, 0]
+```
+
+**Job J4**
+
+Deadline = 1.
+
+```
+available_slot = find(1)
+```
+
+Returns 0.
+
+Since:
+
+```
+if available_slot > 0:
+```
+
+is false, J4 is rejected.
+
+**Job J3**
+
+Deadline = 2.
+
+```
+available_slot = find(2)
+```
+
+Returns 0.
+
+Therefore, J3 is also rejected.
+
+### **Final dry-run table**
+
+| Job | Deadline | Profit | Available slot | Decision |
+| --- | -------- | ------ | -------------- | -------- |
+| J1  | 2        | 100    | 2              | Accepted |
+| J2  | 1        | 50     | 1              | Accepted |
+| J5  | 3        | 30     | 3              | Accepted |
+| J4  | 1        | 20     | 0              | Rejected |
+| J3  | 2        | 10     | 0              | Rejected |
+
+# **6. Final output**
+
+```
+Scheduled Jobs: ['J2', 'J1', 'J5']
+Maximum Profit: 180
+```
+
+**Final schedule**
+
+**J2**
+
+# **50**
+
+Slot 1
+
+**J1**
+
+# **100**
+
+Slot 2
+
+**J5**
+
+# **30**
+
+Slot 3
+
+**Total maximum profit**
+
+# **180**
