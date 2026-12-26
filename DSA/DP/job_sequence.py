@@ -78,3 +78,54 @@ jobs = [
 ]
 
 job_sequencing_dsu(jobs)
+
+
+
+# 1. Start
+
+# 2. Sort all jobs in decreasing order of profit
+#    using Bubble Sort.
+
+# 3. Find the maximum deadline:
+#       max_deadline = maximum deadline among jobs
+
+# 4. If max_deadline > n:
+#       max_deadline = n
+
+# 5. Initialize parent array:
+#       For i = 0 to max_deadline:
+#           parent[i] = i
+
+# 6. Initialize slots array:
+#       slots[0...max_deadline] = None
+
+# 7. Set total_profit = 0
+
+# 8. Define FIND(x):
+#       If parent[x] != x:
+#           parent[x] = FIND(parent[x])
+#       Return parent[x]
+
+# 9. For each job in sorted order:
+
+#       job_id = job[0]
+#       deadline = job[1]
+#       profit = job[2]
+
+#       available_slot = FIND(min(deadline, max_deadline))
+
+#       If available_slot > 0:
+
+#           slots[available_slot] = job_id
+
+#           total_profit = total_profit + profit
+
+#           parent[available_slot] =
+#               FIND(available_slot - 1)
+
+# 10. Display:
+#        Scheduled Jobs = slots[1...max_deadline]
+#        Maximum Profit = total_profit
+
+# 11. Stop
+
