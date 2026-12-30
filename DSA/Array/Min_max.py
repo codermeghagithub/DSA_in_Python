@@ -1,19 +1,19 @@
-def find_max_min(arr):
-    maximum = arr[0]
-    minimum = arr[0]
-    for i in range(1, len(arr)):
+# def find_max_min(arr):
+#     maximum = arr[0]
+#     minimum = arr[0]
+#     for i in range(1, len(arr)):
 
-        if arr[i] > maximum:
-            maximum = arr[i]
-        if arr[i] < minimum:
-            minimum = arr[i]
+#         if arr[i] > maximum:
+#             maximum = arr[i]
+#         if arr[i] < minimum:
+#             minimum = arr[i]
 
-    return maximum, minimum
+#     return maximum, minimum
 
-arr = [5, 2, 9, 1, 7, 3]
-maximum, minimum = find_max_min(arr)
-print("Maximum:", maximum)
-print("Minimum:", minimum)
+# arr = [5, 2, 9, 1, 7, 3]
+# maximum, minimum = find_max_min(arr)
+# print("Maximum:", maximum)
+# print("Minimum:", minimum)
 
 
 
@@ -55,3 +55,18 @@ print("Minimum:", minimum)
 # print("Maximum:", maximum)
 # print("Minimum:", minimum)
 
+
+
+
+numbers = [10, 21, 4, 45, 66, 93, 11]
+even_count = 0
+odd_count = 0
+
+for num in numbers:
+    if num % 2 == 0:
+        even_count += 1
+    else:
+        odd_count += 1
+
+print(f"Even numbers: {even_count}")
+print(f"Odd numbers: {odd_count}")
