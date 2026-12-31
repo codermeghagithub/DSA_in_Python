@@ -1242,3 +1242,358 @@ Slot 3
 **Total maximum profit**
 
 # **180**
+
+
+
+
+### Fibonacci_U_DP
+ with `n = 6`. We will see how every variable and array value changes during execution.
+
+## **1. Python code**
+
+```python
+def fibonacci(n):
+    F = [0] * (n + 1)
+
+    F[0] = 0
+
+    if n >= 1:
+        F[1] = 1
+
+    for i in range(2, n + 1):
+        F[i] = F[i - 1] + F[i - 2]
+
+    return F[n]
+
+
+print(fibonacci(6))
+```
+
+## **2. Line-by-line dry run**
+
+**Step 1: Function call**
+
+```python
+print(fibonacci(6))
+```
+
+- The function `fibonacci()` is called.
+- The value `6` is passed to the function.
+- Therefore, `n = 6`.
+
+**Step 2: Create an array**
+
+```python
+F = [0] * (n + 1)
+```
+
+Substitute `n = 6`:
+
+```python
+F = [0] * (6 + 1)
+F = [0] * 7
+```
+
+It creates an array containing 7 zeros.
+
+**Initial array**
+
+**0**
+
+F[0]
+
+**0**
+
+F[1]
+
+**0**
+
+F[2]
+
+**0**
+
+F[3]
+
+**0**
+
+F[4]
+
+**0**
+
+F[5]
+
+**0**
+
+F[6]
+
+**Why 7 zeros?**
+
+Because array indexing starts from 0.
+
+For `n = 6`, we need indexes:
+
+`0, 1, 2, 3, 4, 5, 6`
+
+Total = 7 positions.
+
+**Step 3: Initialize the first value**
+
+```python
+F[0] = 0
+```
+
+The first Fibonacci number is 0.
+
+Array remains:
+
+`[0, 0, 0, 0, 0, 0, 0]`
+
+**Step 4: Check the condition**
+
+```python
+if n >= 1:
+    F[1] = 1
+```
+
+Here:
+
+```python
+if 6 >= 1:
+```
+
+The condition is TRUE.
+
+So:
+
+```python
+F[1] = 1
+```
+
+Now the array is:
+
+`[0, 1, 0, 0, 0, 0, 0]`
+
+**Step 5: Execute the for loop**
+
+```python
+for i in range(2, n + 1):
+```
+
+Substitute `n = 6`:
+
+```python
+for i in range(2, 7):
+```
+
+The loop runs with:
+
+`i = 2, 3, 4, 5, 6`
+
+Now let's understand each iteration.
+
+## **3. Detailed loop dry run**
+
+The most important statement is:
+
+```python
+F[i] = F[i - 1] + F[i - 2]
+```
+
+It means:
+
+Current Fibonacci number = Previous Fibonacci number + Second previous Fibonacci number.
+
+**Iteration 1: i = 2**
+
+```python
+F[2] = F[2 - 1] + F[2 - 2]
+```
+
+Substitute:
+
+```python
+F[2] = F[1] + F[0]
+F[2] = 1 + 0
+F[2] = 1
+```
+
+Updated array:
+
+`[0, 1, 1, 0, 0, 0, 0]`
+
+**Iteration 2: i = 3**
+
+```python
+F[3] = F[3 - 1] + F[3 - 2]
+```
+
+Substitute:
+
+```python
+F[3] = F[2] + F[1]
+F[3] = 1 + 1
+F[3] = 2
+```
+
+Updated array:
+
+`[0, 1, 1, 2, 0, 0, 0]`
+
+**Iteration 3: i = 4**
+
+```python
+F[4] = F[4 - 1] + F[4 - 2]
+```
+
+Substitute:
+
+```python
+F[4] = F[3] + F[2]
+F[4] = 2 + 1
+F[4] = 3
+```
+
+Updated array:
+
+`[0, 1, 1, 2, 3, 0, 0]`
+
+**Iteration 4: i = 5**
+
+```python
+F[5] = F[5 - 1] + F[5 - 2]
+```
+
+Substitute:
+
+```python
+F[5] = F[4] + F[3]
+F[5] = 3 + 2
+F[5] = 5
+```
+
+Updated array:
+
+`[0, 1, 1, 2, 3, 5, 0]`
+
+**Iteration 5: i = 6**
+
+```python
+F[6] = F[6 - 1] + F[6 - 2]
+```
+
+Substitute:
+
+```python
+F[6] = F[5] + F[4]
+F[6] = 5 + 3
+F[6] = 8
+```
+
+Updated array:
+
+`[0, 1, 1, 2, 3, 5, 8]`
+
+## **4. Complete dry-run table**
+
+| Iteration | i | Calculation | F[i] |
+| --------- | - | ----------- | ---- |
+| Initial   | — | F[0] = 0    | 0    |
+| Initial   | — | F[1] = 1    | 1    |
+| 1         | 2 | 1 + 0       | 1    |
+| 2         | 3 | 1 + 1       | 2    |
+| 3         | 4 | 2 + 1       | 3    |
+| 4         | 5 | 3 + 2       | 5    |
+| 5         | 6 | 5 + 3       | 8    |
+
+**Final array after the loop**
+
+**0**
+
+F[0]
+
+**1**
+
+F[1]
+
+**1**
+
+F[2]
+
+**2**
+
+F[3]
+
+**3**
+
+F[4]
+
+**5**
+
+F[5]
+
+**8**
+
+F[6]
+
+## **5. Return the answer**
+
+```python
+return F[n]
+```
+
+Since `n = 6`:
+
+```python
+return F[6]
+```
+
+We know:
+
+```python
+F[6] = 8
+```
+
+Therefore, the function returns `8`.
+
+Finally:
+
+```python
+print(fibonacci(6))
+```
+
+**Output:**
+
+```plaintext
+8
+```
+
+## **6. Understand how DP works here**
+
+Notice something important:
+
+When calculating `F[6]`, we use `F[5]` and `F[4]`.
+
+We don't calculate them again. We directly use the values already stored in the array.
+
+This is the main idea of Dynamic Programming.
+
+**One question to check your understanding:**
+
+**Suppose&#x20;**`i = 5`**. What will be the value of this statement?**
+
+```python
+F[i] = F[i-1] + F[i-2]
+```
+
+F[5] = 2 + 1 = 3
+
+F[5] = 3 + 2 = 5
+
+F[5] = 5 + 3 = 8
+
+F[5] = 1 + 1 = 2
+
+Check answer
+
+
+

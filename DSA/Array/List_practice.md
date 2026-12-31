@@ -324,3 +324,27 @@ Final output
 ```plaintext
 Max element = 25
 Min element = 3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
